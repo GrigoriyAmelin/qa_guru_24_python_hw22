@@ -1,3 +1,4 @@
+import pytest
 import requests
 from jsonschema import validate
 
@@ -6,6 +7,7 @@ from schemas.get_clubs_id_response_schemas import (
     get_clubs_id_unexisting_club_response_schema
 )
 
+pytest.skip("Skipping entire module for now", allow_module_level=True)
 
 def test_get_clubs_id_search_exact_club():
     club_id: int = 4

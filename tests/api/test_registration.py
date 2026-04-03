@@ -106,9 +106,6 @@ def test_register_user_with_wrong_header(user_credentials):
     user_name = user_credentials[0]
     password = user_credentials[1]
 
-    # session = requests.Session
-    # session.headers.update({'Content-Type': 'image/png'})
-
     request_header = {'content-type': 'image/png'}
     request_data = {'username': user_name, 'password': password}
     request_url = 'https://book-club.qa.guru/api/v1/users/register/'
