@@ -2,6 +2,8 @@ import pytest
 import requests
 from jsonschema import validate
 
+from tests.api.conftest import AccessToken
+
 from schemas.post_auth_token_response_schema import (
     success_auth_token_response,
     empty_password_auth_token_response,
@@ -38,8 +40,8 @@ def test_auth_token_success(user_credentials):
     assert len(refresh_token.split('.')) == 3
     assert len(access_token.split('.')) == 3
 
-    asses_token_header_payload = '.'.join(access_token.split('.')[:2])
-    print(f'Access token header and payload: {asses_token_header_payload}')
+    AccessToken.access_token_header = '.'.join(access_token.split('.')[:1])
+    print(f'Access token header and payload: {AccessToken.access_token_header}')
 
 
 @pytest.mark.order(8)

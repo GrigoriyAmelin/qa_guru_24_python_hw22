@@ -12,3 +12,7 @@ def user_credentials():
     print(f'Generated password: {password}')
 
     yield user_name, password
+
+
+class AccessToken:
+    access_token_header = None
