@@ -2,7 +2,9 @@ import pytest
 import requests
 from jsonschema import validate
 
-from schemas.post_users_register_response_schema import (
+from tests.api.conftest import SharedData
+
+from schemas.post_users_register_response_schemas import (
     new_user_register_response,
     existing_user_register_response,
     wrong_user_name_register_response,
@@ -42,13 +44,14 @@ def test_register_user(user_credentials):
 
     response = requests.post(f'{request_url}', request_data)
     response_body = response.json()
-    user_id = response_body['id']
+    SharedData.user_id = response_body['id']
+    user_id = SharedData.user_id
 
 
     print(f'\nStatus code: {response.status_code}')
     print(f'Response headers: {response.headers}')
-    print(f'Response body: {response.text}\n')
-    print(f'User id: {user_id}\n')
+    print(f'Response body: {response.text}')
+    print(f'User id: {user_id}')
 
     assert response.status_code == 201
     validate(response_body, schema = new_user_register_response)
