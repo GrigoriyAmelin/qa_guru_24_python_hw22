@@ -100,7 +100,6 @@ def test_add_club_with_missing_authorization(user_credentials):
     book_title = f'Lost in {user_credentials[2]}'
     publication_year = user_credentials[5]
 
-    # request_header = {'Authorization': f'Bearer {access_token}'}
     request_data = {
         'bookTitle': book_title,
         'publicationYear': publication_year,
