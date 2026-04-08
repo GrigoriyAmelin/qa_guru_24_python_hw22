@@ -58,3 +58,68 @@ success_club_creation_response = {
     "created"
   ]
 }
+
+empty_book_title_response = {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "Generated Schema",
+    "type": "object",
+    "properties": {
+        "bookTitle": {
+            "type": "array",
+            "items": {
+                "type": "string"
+            }
+        }
+    },
+    "required": [
+        "bookTitle"
+    ]
+}
+
+missign_book_authors_response = {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "Generated Schema",
+    "type": "object",
+    "properties": {
+        "bookAuthors": {
+            "type": "array",
+            "items": {
+                "type": "string"
+            }
+        }
+    },
+    "required": [
+        "bookAuthors"
+    ]
+}
+
+missing_authorization_response = {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "Generated Schema",
+    "type": "object",
+    "properties": {
+        "detail": {
+            "type": "string"
+        }
+    },
+    "required": [
+        "detail"
+    ]
+}
+
+add_duplicated_club_response = {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "Generated Schema",
+    "type": "object",
+    "properties": {
+        "bookTitle": {
+            "type": "array",
+            "items": {
+                "type": "string"
+            }
+        }
+    },
+    "required": [
+        "bookTitle"
+    ]
+}
