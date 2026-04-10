@@ -1,3 +1,4 @@
+import pytest
 import requests
 from jsonschema import validate
 
@@ -6,20 +7,24 @@ from schemas.get_clubs_response_schemas import (
     get_clubs_page_length_response_schema,
     get_clubs_unexisting_page_response_schema
 )
+from tests.api.conftest import SharedData
 
 
-def test_get_clubs_search_exact_club():
+@pytest.mark.order(17)
+def test_get_clubs_search_exact_club(user_credentials):
     page: int = 1
     page_size: int = 10
-    search: str = 'Тестирование Дот Ком'
+    book_title: str = f'Lost in {user_credentials[2]}'
+    book_authors = f'{user_credentials[3]} {user_credentials[4]}'
+    publication_year = user_credentials[5]
 
-    params = {'page': page, 'page_size': page_size, 'search': search}
+    params = {'page': page, 'page_size': page_size, 'search': book_title}
     request_url = 'https://book-club.qa.guru/api/v1/clubs/'
 
     response = requests.get(f'{request_url}', params=params)
     response_body = response.json()
 
-    print(f'\nStatus code: {response.status_code}')
+    print(f'\nStatus code test 17: {response.status_code}')
     print(f'Response headers: {response.headers}')
     print(f'Response body: {response.text}\n')
 
@@ -28,12 +33,19 @@ def test_get_clubs_search_exact_club():
     assert response_body['count'] == 1
     assert response_body['next'] is None
     assert response_body['previous'] is None
-    assert response_body['results'][0]['bookTitle'] == search
-    assert response_body['results'][0]['bookAuthors'] == 'Роман Савин'
-    assert response_body['results'][0]['publicationYear'] == 2007
-    assert 'Тестирование Дот Ком' in response_body['results'][0]['description']
+    assert response_body['results'][0]['bookTitle'] == book_title
+    assert response_body['results'][0]['bookAuthors'] == book_authors
+    assert response_body['results'][0]['publicationYear'] == publication_year
+    assert 'Test description' in response_body['results'][0]['description']
+    assert response_body['results'][0]['telegramChatLink'] == 'https://t.me/qa.guru'
+    assert response_body['results'][0]['owner'] == SharedData.user_id
+    assert response_body['results'][0]['members'][0] == SharedData.user_id
+    assert response_body['results'][0]['reviews'] == []
+    assert response_body['results'][0]['created'] is not None
+    assert response_body['results'][0]['modified'] is None
 
 
+@pytest.mark.order(18)
 def test_get_clubs_page_length():
     page: int = 1
     page_size: int = 9
@@ -45,7 +57,7 @@ def test_get_clubs_page_length():
     response_body = response.json()
     results_count = len(response_body['results'])
 
-    print(f'\nStatus code: {response.status_code}')
+    print(f'\nStatus code test 18: {response.status_code}')
     print(f'Response headers: {response.headers}')
     print(f'Response body: {response.text}')
     print(f'Number of results: {results_count}\n')
@@ -60,6 +72,7 @@ def test_get_clubs_page_length():
     assert results_count == page_size
 
 
+@pytest.mark.order(19)
 def test_get_clubs_unexisting_page():
     page: int = 185
     page_size: int = 100
@@ -70,7 +83,7 @@ def test_get_clubs_unexisting_page():
     response = requests.get(f'{request_url}', params=params)
     response_body = response.json()
 
-    print(f'\nStatus code: {response.status_code}')
+    print(f'\nStatus code test 19: {response.status_code}')
     print(f'Response headers: {response.headers}')
     print(f'Response body: {response.text}')
 
