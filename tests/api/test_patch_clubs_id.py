@@ -2,13 +2,12 @@ import pytest
 import requests
 from jsonschema import validate
 
-from tests.api.conftest import SharedData
-
 from schemas.patch_clubs_id_response_schemas import (
     update_book_title_club_response,
     empty_attributes_response,
     missing_authorization_response
 )
+from tests.api.conftest import SharedData
 
 
 @pytest.mark.order(25)
@@ -34,6 +33,8 @@ def test_update_book_title_club_success(user_credentials):
 
     response = requests.patch(url=request_url, headers=request_header, json=request_data)
     response_body = response.json()
+    SharedData.book_title = response_body['bookTitle']
+    SharedData.book_description = response_body['description']
 
     print(f'\nStatus code: {response.status_code}')
     print(f'Response headers: {response.headers}')

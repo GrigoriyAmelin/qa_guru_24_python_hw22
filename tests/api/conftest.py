@@ -28,3 +28,5 @@ class SharedData:
     access_token_header: str = None
     user_id: int = None
     club_id: int = None
+    book_title: str = None
+    book_description: str = None

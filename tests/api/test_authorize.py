@@ -2,8 +2,6 @@ import pytest
 import requests
 from jsonschema import validate
 
-from tests.api.conftest import SharedData
-
 from schemas.post_auth_token_response_schemas import (
     success_auth_token_response,
     empty_password_auth_token_response,
@@ -11,6 +9,7 @@ from schemas.post_auth_token_response_schemas import (
     auth_token_with_wrong_password_response,
     auth_token_with_wrong_header_response
 )
+from tests.api.conftest import SharedData
 
 
 @pytest.mark.order(7)

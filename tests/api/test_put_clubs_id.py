@@ -2,8 +2,6 @@ import pytest
 import requests
 from jsonschema import validate
 
-from tests.api.conftest import SharedData
-
 from schemas.put_clubs_response_schemas import (
     update_clubs_success_response,
     update_clubs_with_missing_book_authors_response,
@@ -11,6 +9,7 @@ from schemas.put_clubs_response_schemas import (
     wrong_request_method_response,
     empty_fields_response
 )
+from tests.api.conftest import SharedData
 
 
 @pytest.mark.order(20)

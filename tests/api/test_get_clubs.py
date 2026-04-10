@@ -2,13 +2,12 @@ import pytest
 import requests
 from jsonschema import validate
 
-from tests.api.conftest import SharedData
-
 from schemas.get_clubs_response_schemas import (
     get_clubs_response_schema,
     get_clubs_page_length_response_schema,
     get_clubs_unexisting_page_response_schema
 )
+from tests.api.conftest import SharedData
 
 
 @pytest.mark.order(17)

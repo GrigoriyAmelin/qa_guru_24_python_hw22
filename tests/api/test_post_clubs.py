@@ -2,8 +2,6 @@ import pytest
 import requests
 from jsonschema import validate
 
-from tests.api.conftest import SharedData
-
 from schemas.post_clubs_response_schemas import (
     success_club_creation_response,
     empty_book_title_response,
@@ -11,6 +9,7 @@ from schemas.post_clubs_response_schemas import (
     missing_authorization_response,
     add_duplicated_club_response
 )
+from tests.api.conftest import SharedData
 
 
 @pytest.mark.order(12)

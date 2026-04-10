@@ -2,8 +2,6 @@ import pytest
 import requests
 from jsonschema import validate
 
-from tests.api.conftest import SharedData
-
 from schemas.post_users_register_response_schemas import (
     new_user_register_response,
     existing_user_register_response,
@@ -12,6 +10,7 @@ from schemas.post_users_register_response_schemas import (
     wrong_header_user_register_response,
     user_register_without_user_name
 )
+from tests.api.conftest import SharedData
 
 
 @pytest.mark.order(1)
