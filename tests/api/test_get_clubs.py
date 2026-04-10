@@ -25,7 +25,7 @@ def test_get_clubs_search_exact_club(user_credentials):
     response = requests.get(f'{request_url}', params=params)
     response_body = response.json()
 
-    print(f'\nStatus code: {response.status_code}')
+    print(f'\nStatus code test 17: {response.status_code}')
     print(f'Response headers: {response.headers}')
     print(f'Response body: {response.text}\n')
 
@@ -58,7 +58,7 @@ def test_get_clubs_page_length():
     response_body = response.json()
     results_count = len(response_body['results'])
 
-    print(f'\nStatus code: {response.status_code}')
+    print(f'\nStatus code test 18: {response.status_code}')
     print(f'Response headers: {response.headers}')
     print(f'Response body: {response.text}')
     print(f'Number of results: {results_count}\n')
@@ -84,7 +84,7 @@ def test_get_clubs_unexisting_page():
     response = requests.get(f'{request_url}', params=params)
     response_body = response.json()
 
-    print(f'\nStatus code: {response.status_code}')
+    print(f'\nStatus code test 19: {response.status_code}')
     print(f'Response headers: {response.headers}')
     print(f'Response body: {response.text}')
 

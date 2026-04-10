@@ -97,7 +97,7 @@ def test_update_club_with_missing_book_authors(user_credentials):
 
 
 @pytest.mark.order(22)
-def test_add_club_with_missing_authorization(user_credentials):
+def test_update_club_with_missing_authorization(user_credentials):
     auth_request_data = {'username': user_credentials[0],'password': user_credentials[1]}
     auth_request_url = 'https://book-club.qa.guru/api/v1/auth/token/'
 
@@ -132,7 +132,7 @@ def test_add_club_with_missing_authorization(user_credentials):
 
 
 @pytest.mark.order(23)
-def test_add_club_with_wrong_method(user_credentials):
+def test_update_club_with_wrong_method(user_credentials):
     auth_request_data = {'username': user_credentials[0],'password': user_credentials[1]}
     auth_request_url = 'https://book-club.qa.guru/api/v1/auth/token/'
 
