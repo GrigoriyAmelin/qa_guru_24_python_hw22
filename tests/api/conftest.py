@@ -1,6 +1,8 @@
 import pytest
 from faker import Faker
 
+from utils.test_data import TestData
+
 
 @pytest.fixture(scope='session')
 def user_credentials():
@@ -24,9 +26,4 @@ def user_credentials():
     yield user_name, password, place, person_first_name, person_last_name, year
 
 
-class SharedData:
-    access_token_header: str = None
-    user_id: int = None
-    club_id: int = None
-    book_title: str = None
-    book_description: str = None
+test_data = TestData()

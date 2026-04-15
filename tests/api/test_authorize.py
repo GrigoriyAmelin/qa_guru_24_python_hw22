@@ -9,7 +9,8 @@ from schemas.post_auth_token_response_schemas import (
     auth_token_with_wrong_password_response,
     auth_token_with_wrong_header_response
 )
-from tests.api.conftest import SharedData
+
+from tests.api.conftest import test_data
 
 
 @pytest.mark.order(7)
@@ -39,8 +40,8 @@ def test_auth_token_success(user_credentials):
     assert len(refresh_token.split('.')) == 3
     assert len(access_token.split('.')) == 3
 
-    SharedData.access_token_header = '.'.join(access_token.split('.')[:1])
-    print(f'Access token header and payload: {SharedData.access_token_header}')
+    test_data.access_token_header = '.'.join(access_token.split('.')[:1])
+    print(f'Access token header and payload: {test_data.access_token_header}')
 
 
 @pytest.mark.order(8)

@@ -9,7 +9,8 @@ from schemas.put_clubs_response_schemas import (
     wrong_request_method_response,
     empty_fields_response
 )
-from tests.api.conftest import SharedData
+
+from tests.api.conftest import test_data
 
 
 @pytest.mark.order(20)
@@ -21,7 +22,7 @@ def test_update_club_success(user_credentials):
     response_body = auth_response.json()
     access_token = response_body['access']
     print(f'\nAccess token: {access_token}')
-    assert SharedData.access_token_header in access_token
+    assert test_data.access_token_header in access_token
 
     book_title = f'Found in {user_credentials[2]}'
     book_authors = f'{user_credentials[3]} {user_credentials[4]}'
@@ -35,7 +36,7 @@ def test_update_club_success(user_credentials):
         'description': 'Updated test description',
         'telegramChatLink': 'https://t.me/qa.guru'
     }
-    request_url = f'https://book-club.qa.guru/api/v1/clubs/{SharedData.club_id}/'
+    request_url = f'https://book-club.qa.guru/api/v1/clubs/{test_data.club_id}/'
 
     response = requests.put(url=request_url, headers=request_header, json=request_data)
     response_body = response.json()
@@ -52,8 +53,8 @@ def test_update_club_success(user_credentials):
     assert response_body['publicationYear'] == publication_year
     assert response_body['description'] == 'Updated test description'
     assert response_body['telegramChatLink'] == 'https://t.me/qa.guru'
-    assert response_body['owner'] == SharedData.user_id
-    assert response_body['members'][0] == SharedData.user_id
+    assert response_body['owner'] == test_data.user_id
+    assert response_body['members'][0] == test_data.user_id
     assert response_body['reviews'] == []
     assert response_body['created'] is not None
     assert response_body['modified'] is not None
@@ -68,7 +69,7 @@ def test_update_club_with_missing_book_authors(user_credentials):
     response_body = auth_response.json()
     access_token = response_body['access']
     print(f'\nAccess token: {access_token}')
-    assert SharedData.access_token_header in access_token
+    assert test_data.access_token_header in access_token
 
     book_title = f'Lost in {user_credentials[2]}'
     publication_year = user_credentials[5]
@@ -80,7 +81,7 @@ def test_update_club_with_missing_book_authors(user_credentials):
         'description': 'Test description',
         'telegramChatLink': 'https://t.me/qa.guru'
     }
-    request_url = f'https://book-club.qa.guru/api/v1/clubs/{SharedData.club_id}/'
+    request_url = f'https://book-club.qa.guru/api/v1/clubs/{test_data.club_id}/'
 
     response = requests.put(url=request_url, headers=request_header, json=request_data)
     response_body = response.json()
@@ -104,7 +105,7 @@ def test_update_club_with_missing_authorization(user_credentials):
     response_body = auth_response.json()
     access_token = response_body['access']
     print(f'\nAccess token: {access_token}')
-    assert SharedData.access_token_header in access_token
+    assert test_data.access_token_header in access_token
 
     book_title = f'Lost in {user_credentials[2]}'
     publication_year = user_credentials[5]
@@ -115,7 +116,7 @@ def test_update_club_with_missing_authorization(user_credentials):
         'description': 'Test description',
         'telegramChatLink': 'https://t.me/qa.guru'
     }
-    request_url = f'https://book-club.qa.guru/api/v1/clubs/{SharedData.club_id}/'
+    request_url = f'https://book-club.qa.guru/api/v1/clubs/{test_data.club_id}/'
 
     response = requests.put(url=request_url, json=request_data)
     response_body = response.json()
@@ -139,7 +140,7 @@ def test_update_club_with_wrong_method(user_credentials):
     response_body = auth_response.json()
     access_token = response_body['access']
     print(f'\nAccess token: {access_token}')
-    assert SharedData.access_token_header in access_token
+    assert test_data.access_token_header in access_token
 
     book_title = f'Lost in {user_credentials[2]}'
     book_authors = f'{user_credentials[3]} {user_credentials[4]}'
@@ -153,7 +154,7 @@ def test_update_club_with_wrong_method(user_credentials):
         'description': 'Test description',
         'telegramChatLink': 'https://t.me/qa.guru'
     }
-    request_url = f'https://book-club.qa.guru/api/v1/clubs/{SharedData.club_id}/'
+    request_url = f'https://book-club.qa.guru/api/v1/clubs/{test_data.club_id}/'
 
     response = requests.post(url=request_url, headers=request_header, json=request_data)
     response_body = response.json()
@@ -177,7 +178,7 @@ def test_update_club_with_empty_fields(user_credentials):
     response_body = auth_response.json()
     access_token = response_body['access']
     print(f'\nAccess token: {access_token}')
-    assert SharedData.access_token_header in access_token
+    assert test_data.access_token_header in access_token
 
     publication_year = user_credentials[5]
 
@@ -189,7 +190,7 @@ def test_update_club_with_empty_fields(user_credentials):
         'description': 'Test description',
         'telegramChatLink': 'https://t.me/qa.guru'
     }
-    request_url = f'https://book-club.qa.guru/api/v1/clubs/{SharedData.club_id}/'
+    request_url = f'https://book-club.qa.guru/api/v1/clubs/{test_data.club_id}/'
 
     response = requests.put(url=request_url, headers=request_header, json=request_data)
     response_body = response.json()

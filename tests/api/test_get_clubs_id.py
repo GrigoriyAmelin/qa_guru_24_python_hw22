@@ -6,13 +6,14 @@ from schemas.get_clubs_id_response_schemas import (
     get_clubs_id_response_schema,
     get_clubs_id_unexisting_club_response_schema
 )
-from tests.api.conftest import SharedData
+
+from tests.api.conftest import test_data
 
 
 @pytest.mark.order(28)
 def test_get_clubs_id_search_exact_club(user_credentials):
-    club_id = SharedData.club_id
-    book_title = SharedData.book_title
+    club_id = test_data.club_id
+    book_title = test_data.book_title
     book_authors = f'{user_credentials[3]} {user_credentials[4]}'
     publication_year = user_credentials[5]
 
@@ -29,10 +30,10 @@ def test_get_clubs_id_search_exact_club(user_credentials):
     assert response_body['bookTitle'] == book_title
     assert response_body['bookAuthors'] == book_authors
     assert response_body['publicationYear'] == publication_year
-    assert SharedData.book_description in response_body['description']
+    assert test_data.book_description in response_body['description']
     assert response_body['telegramChatLink'] == 'https://t.me/qa.guru'
-    assert response_body['owner'] == SharedData.user_id
-    assert response_body['members'][0] == SharedData.user_id
+    assert response_body['owner'] == test_data.user_id
+    assert response_body['members'][0] == test_data.user_id
     assert response_body['reviews'] == []
     assert response_body['created'] is not None
     assert response_body['modified'] is not None

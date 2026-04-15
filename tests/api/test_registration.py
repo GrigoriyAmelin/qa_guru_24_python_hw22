@@ -10,7 +10,8 @@ from schemas.post_users_register_response_schemas import (
     wrong_header_user_register_response,
     user_register_without_user_name
 )
-from tests.api.conftest import SharedData
+
+from tests.api.conftest import test_data
 
 
 @pytest.mark.order(1)
@@ -43,8 +44,8 @@ def test_register_user(user_credentials):
 
     response = requests.post(f'{request_url}', request_data)
     response_body = response.json()
-    SharedData.user_id = response_body['id']
-    user_id = SharedData.user_id
+    test_data.user_id = response_body['id']
+    user_id = test_data.user_id
 
 
     print(f'\nStatus code: {response.status_code}')

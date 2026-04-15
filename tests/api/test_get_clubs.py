@@ -7,7 +7,8 @@ from schemas.get_clubs_response_schemas import (
     get_clubs_page_length_response_schema,
     get_clubs_unexisting_page_response_schema
 )
-from tests.api.conftest import SharedData
+
+from tests.api.conftest import test_data
 
 
 @pytest.mark.order(17)
@@ -38,8 +39,8 @@ def test_get_clubs_search_exact_club(user_credentials):
     assert response_body['results'][0]['publicationYear'] == publication_year
     assert 'Test description' in response_body['results'][0]['description']
     assert response_body['results'][0]['telegramChatLink'] == 'https://t.me/qa.guru'
-    assert response_body['results'][0]['owner'] == SharedData.user_id
-    assert response_body['results'][0]['members'][0] == SharedData.user_id
+    assert response_body['results'][0]['owner'] == test_data.user_id
+    assert response_body['results'][0]['members'][0] == test_data.user_id
     assert response_body['results'][0]['reviews'] == []
     assert response_body['results'][0]['created'] is not None
     assert response_body['results'][0]['modified'] is None

@@ -7,7 +7,8 @@ from schemas.delete_clubs_id_response_schemas import (
     missing_authorization_response,
     delete_club_duplicated_request_response
 )
-from tests.api.conftest import SharedData
+
+from tests.api.conftest import test_data
 
 
 @pytest.mark.order(30)
@@ -19,9 +20,9 @@ def test_delete_unexisting_club(user_credentials):
     response_body = auth_response.json()
     access_token = response_body['access']
     print(f'\nAccess token: {access_token}')
-    assert SharedData.access_token_header in access_token
+    assert test_data.access_token_header in access_token
 
-    wrong_club_id = int(SharedData.club_id + 1)
+    wrong_club_id = test_data.club_id + 1
     request_header = {'Authorization': f'Bearer {access_token}'}
     request_url = f'https://book-club.qa.guru/api/v1/clubs/{wrong_club_id}/'
 
@@ -40,7 +41,7 @@ def test_delete_unexisting_club(user_credentials):
 
 @pytest.mark.order(31)
 def test_delete_club_with_missing_authorization(user_credentials):
-    request_url = f'https://book-club.qa.guru/api/v1/clubs/{SharedData.club_id}/'
+    request_url = f'https://book-club.qa.guru/api/v1/clubs/{test_data.club_id}/'
 
     response = requests.delete(url=request_url)
     response_body = response.json()
@@ -64,10 +65,10 @@ def test_delete_club_success(user_credentials):
     response_body = auth_response.json()
     access_token = response_body['access']
     print(f'\nAccess token: {access_token}')
-    assert SharedData.access_token_header in access_token
+    assert test_data.access_token_header in access_token
 
     request_header = {'Authorization': f'Bearer {access_token}'}
-    request_url = f'https://book-club.qa.guru/api/v1/clubs/{SharedData.club_id}/'
+    request_url = f'https://book-club.qa.guru/api/v1/clubs/{test_data.club_id}/'
 
     response = requests.delete(url=request_url, headers=request_header)
     response_body = response.text
@@ -89,10 +90,10 @@ def test_delete_club_duplicated_request(user_credentials):
     response_body = auth_response.json()
     access_token = response_body['access']
     print(f'\nAccess token: {access_token}')
-    assert SharedData.access_token_header in access_token
+    assert test_data.access_token_header in access_token
 
     request_header = {'Authorization': f'Bearer {access_token}'}
-    request_url = f'https://book-club.qa.guru/api/v1/clubs/{SharedData.club_id}/'
+    request_url = f'https://book-club.qa.guru/api/v1/clubs/{test_data.club_id}/'
 
     response = requests.delete(url=request_url, headers=request_header)
     response_body = response.json()
