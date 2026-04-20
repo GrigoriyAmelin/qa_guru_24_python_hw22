@@ -43,7 +43,6 @@ def test_update_book_title_club_success(user_credentials):
 
     assert response.status_code == 200
     validate(response_body, schema=update_book_title_club_response)
-
     assert response_body['bookTitle'] == book_title
     assert response_body['bookAuthors'] == book_authors
     assert response_body['publicationYear'] == publication_year
@@ -85,7 +84,6 @@ def test_update_club_with_empty_attributes(user_credentials):
 
     assert response.status_code == 400
     validate(response_body, schema=empty_attributes_response)
-
     assert response_body['bookTitle'][0] == 'This field may not be blank.'
     assert response_body['publicationYear'][0] == 'A valid integer is required.'
     assert response_body['description'][0] == 'This field may not be blank.'
@@ -123,5 +121,4 @@ def test_update_book_title_club_with_missing_authorization(user_credentials):
 
     assert response.status_code == 401
     validate(response_body, schema=missing_authorization_response)
-
     assert response_body['detail'] == 'Authentication credentials were not provided.'

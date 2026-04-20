@@ -46,7 +46,6 @@ def test_add_club_with_empty_book_title(user_credentials):
 
     assert response.status_code == 400
     validate(response_body, schema=empty_book_title_response)
-
     assert response_body['bookTitle'][0] == 'This field may not be blank.'
 
 
@@ -82,7 +81,6 @@ def test_add_club_with_missing_book_authors(user_credentials):
 
     assert response.status_code == 400
     validate(response_body, schema=missign_book_authors_response)
-
     assert response_body['bookAuthors'][0] == 'This field is required.'
 
 
@@ -117,7 +115,6 @@ def test_add_club_with_missing_authorization(user_credentials):
 
     assert response.status_code == 401
     validate(response_body, schema=missing_authorization_response)
-
     assert response_body['detail'] == 'Authentication credentials were not provided.'
 
 
@@ -158,7 +155,6 @@ def test_add_club_success(user_credentials):
 
     assert response.status_code == 201
     validate(response_body, schema=success_club_creation_response)
-
     assert response_body['bookTitle'] == book_title
     assert response_body['bookAuthors'] == book_authors
     assert response_body['publicationYear'] == publication_year
@@ -205,5 +201,4 @@ def test_add_duplicated_club(user_credentials):
 
     assert response.status_code == 400
     validate(response_body, schema=add_duplicated_club_response)
-
     assert response_body['bookTitle'][0] == 'Book Club with this Book Title already exists.'

@@ -35,7 +35,6 @@ def test_delete_unexisting_club(user_credentials):
 
     assert response.status_code == 404
     validate(response_body, schema=delete_unexisting_club_response)
-
     assert response_body['detail'] == 'No Club matches the given query.'
 
 
@@ -52,7 +51,6 @@ def test_delete_club_with_missing_authorization(user_credentials):
 
     assert response.status_code == 401
     validate(response_body, schema=missing_authorization_response)
-
     assert response_body['detail'] == 'Authentication credentials were not provided.'
 
 
@@ -104,5 +102,4 @@ def test_delete_club_duplicated_request(user_credentials):
 
     assert response.status_code == 404
     validate(response_body, schema=delete_club_duplicated_request_response)
-
     assert response_body['detail'] == 'No Club matches the given query.'

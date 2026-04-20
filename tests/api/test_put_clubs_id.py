@@ -47,7 +47,6 @@ def test_update_club_success(user_credentials):
 
     assert response.status_code == 200
     validate(response_body, schema=update_clubs_success_response)
-
     assert response_body['bookTitle'] == book_title
     assert response_body['bookAuthors'] == book_authors
     assert response_body['publicationYear'] == publication_year
@@ -92,7 +91,6 @@ def test_update_club_with_missing_book_authors(user_credentials):
 
     assert response.status_code == 400
     validate(response_body, schema=update_clubs_with_missing_book_authors_response)
-
     assert response_body['bookAuthors'][0] == 'This field is required.'
 
 
@@ -127,7 +125,6 @@ def test_update_club_with_missing_authorization(user_credentials):
 
     assert response.status_code == 401
     validate(response_body, schema=missing_authorization_response)
-
     assert response_body['detail'] == 'Authentication credentials were not provided.'
 
 
@@ -165,7 +162,6 @@ def test_update_club_with_wrong_method(user_credentials):
 
     assert response.status_code == 405
     validate(response_body, schema=wrong_request_method_response)
-
     assert response_body['detail'] == 'Method \"POST\" not allowed.'
 
 
@@ -201,6 +197,5 @@ def test_update_club_with_empty_fields(user_credentials):
 
     assert response.status_code == 400
     validate(response_body, schema=empty_fields_response)
-
     assert response_body['bookTitle'][0] == 'This field may not be blank.'
     assert response_body['bookAuthors'][0] == 'This field may not be blank.'

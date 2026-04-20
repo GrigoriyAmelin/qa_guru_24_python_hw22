@@ -24,6 +24,7 @@ def test_get_clubs_search_exact_club(user_credentials):
 
     response = requests.get(f'{request_url}', params=params)
     response_body = response.json()
+    response_body_results_object = response_body['results'][0]
 
     print(f'\nStatus code test 17: {response.status_code}')
     print(f'Response headers: {response.headers}')
@@ -34,16 +35,17 @@ def test_get_clubs_search_exact_club(user_credentials):
     assert response_body['count'] == 1
     assert response_body['next'] is None
     assert response_body['previous'] is None
-    assert response_body['results'][0]['bookTitle'] == book_title
-    assert response_body['results'][0]['bookAuthors'] == book_authors
-    assert response_body['results'][0]['publicationYear'] == publication_year
-    assert 'Test description' in response_body['results'][0]['description']
-    assert response_body['results'][0]['telegramChatLink'] == 'https://t.me/qa.guru'
-    assert response_body['results'][0]['owner'] == test_data.user_id
-    assert response_body['results'][0]['members'][0] == test_data.user_id
-    assert response_body['results'][0]['reviews'] == []
-    assert response_body['results'][0]['created'] is not None
-    assert response_body['results'][0]['modified'] is None
+
+    assert response_body_results_object['bookTitle'] == book_title
+    assert response_body_results_object['bookAuthors'] == book_authors
+    assert response_body_results_object['publicationYear'] == publication_year
+    assert 'Test description' in response_body_results_object['description']
+    assert response_body_results_object['telegramChatLink'] == 'https://t.me/qa.guru'
+    assert response_body_results_object['owner'] == test_data.user_id
+    assert response_body_results_object['members'][0] == test_data.user_id
+    assert response_body_results_object['reviews'] == []
+    assert response_body_results_object['created'] is not None
+    assert response_body_results_object['modified'] is None
 
 
 @pytest.mark.order(18)
@@ -57,6 +59,8 @@ def test_get_clubs_page_length():
     response = requests.get(f'{request_url}', params=params)
     response_body = response.json()
     results_count = len(response_body['results'])
+    response_body_results_object_zero = response_body['results'][0]
+    response_body_results_object_eight = response_body['results'][8]
 
     print(f'\nStatus code test 18: {response.status_code}')
     print(f'Response headers: {response.headers}')
@@ -68,8 +72,8 @@ def test_get_clubs_page_length():
     assert response_body['count'] is not None
     assert response_body['next'] == "https://book-club.qa.guru/api/v1/clubs/?page=2&page_size=9"
     assert response_body['previous'] is None
-    assert response_body['results'][0]['id'] == 1
-    assert response_body['results'][8]['id'] == 9
+    assert response_body_results_object_zero['id'] == 1
+    assert response_body_results_object_eight['id'] == 9
     assert results_count == page_size
 
 
