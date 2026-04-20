@@ -16,7 +16,7 @@ from tests.api.conftest import test_data
 
 @pytest.mark.order(1)
 def test_register_user_with_empty_password(user_credentials):
-    user_name = user_credentials[0]
+    user_name = user_credentials.user_name
     password = ''
 
     request_data = {'username': user_name, 'password': password}
@@ -36,8 +36,8 @@ def test_register_user_with_empty_password(user_credentials):
 
 @pytest.mark.order(2)
 def test_register_user(user_credentials):
-    user_name = user_credentials[0]
-    password = user_credentials[1]
+    user_name = user_credentials.user_name
+    password = user_credentials.password
 
     request_data = {'username': user_name, 'password': password}
     request_url = 'https://book-club.qa.guru/api/v1/users/register/'
@@ -64,8 +64,8 @@ def test_register_user(user_credentials):
 
 @pytest.mark.order(3)
 def test_register_existing_user(user_credentials):
-    user_name = user_credentials[0]
-    password = user_credentials[1]
+    user_name = user_credentials.user_name
+    password = user_credentials.password
 
     request_data = {'username': user_name, 'password': password}
     request_url = 'https://book-club.qa.guru/api/v1/users/register/'
@@ -84,8 +84,8 @@ def test_register_existing_user(user_credentials):
 
 @pytest.mark.order(4)
 def test_register_user_with_wrong_user_name(user_credentials):
-    user_name = user_credentials[0] + ' ' + user_credentials[0]
-    password = user_credentials[1]
+    user_name = user_credentials.user_name + ' ' + user_credentials.user_name
+    password = user_credentials.password
 
     request_data = {'username': user_name, 'password': password}
     request_url = 'https://book-club.qa.guru/api/v1/users/register/'
@@ -106,8 +106,8 @@ def test_register_user_with_wrong_user_name(user_credentials):
 
 @pytest.mark.order(5)
 def test_register_user_with_wrong_header(user_credentials):
-    user_name = user_credentials[0]
-    password = user_credentials[1]
+    user_name = user_credentials.user_name
+    password = user_credentials.password
 
     request_header = {'content-type': 'image/png'}
     request_data = {'username': user_name, 'password': password}
@@ -127,7 +127,7 @@ def test_register_user_with_wrong_header(user_credentials):
 
 @pytest.mark.order(6)
 def test_register_user_without_user_name(user_credentials):
-    password = user_credentials[1]
+    password = user_credentials.password
 
     request_data = {'password': password}
     request_url = 'https://book-club.qa.guru/api/v1/users/register/'

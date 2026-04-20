@@ -13,7 +13,7 @@ from tests.api.conftest import test_data
 
 @pytest.mark.order(25)
 def test_update_book_title_club_success(user_credentials):
-    auth_request_data = {'username': user_credentials[0],'password': user_credentials[1]}
+    auth_request_data = {'username': user_credentials.user_name,'password': user_credentials.password}
     auth_request_url = 'https://book-club.qa.guru/api/v1/auth/token/'
 
     auth_response = requests.post(url=auth_request_url, json=auth_request_data)
@@ -22,9 +22,9 @@ def test_update_book_title_club_success(user_credentials):
     print(f'\nAccess token: {access_token}')
     assert test_data.access_token_header in access_token
 
-    book_title = f'Escaped in {user_credentials[2]}'
-    book_authors = f'{user_credentials[3]} {user_credentials[4]}'
-    publication_year = user_credentials[5]
+    book_title = f'Escaped in {user_credentials.place}'
+    book_authors = f'{user_credentials.person_first_name} {user_credentials.person_last_name}'
+    publication_year = user_credentials.year
 
     request_header = {'Authorization': f'Bearer {access_token}'}
     request_data = {
@@ -58,7 +58,7 @@ def test_update_book_title_club_success(user_credentials):
 
 @pytest.mark.order(26)
 def test_update_club_with_empty_attributes(user_credentials):
-    auth_request_data = {'username': user_credentials[0],'password': user_credentials[1]}
+    auth_request_data = {'username': user_credentials.user_name,'password': user_credentials.password}
     auth_request_url = 'https://book-club.qa.guru/api/v1/auth/token/'
 
     auth_response = requests.post(url=auth_request_url, json=auth_request_data)
@@ -94,7 +94,7 @@ def test_update_club_with_empty_attributes(user_credentials):
 
 @pytest.mark.order(27)
 def test_update_book_title_club_with_missing_authorization(user_credentials):
-    auth_request_data = {'username': user_credentials[0],'password': user_credentials[1]}
+    auth_request_data = {'username': user_credentials.user_name,'password': user_credentials.password}
     auth_request_url = 'https://book-club.qa.guru/api/v1/auth/token/'
 
     auth_response = requests.post(url=auth_request_url, json=auth_request_data)
@@ -103,8 +103,8 @@ def test_update_book_title_club_with_missing_authorization(user_credentials):
     print(f'\nAccess token: {access_token}')
     assert test_data.access_token_header in access_token
 
-    book_title = f'Lost in {user_credentials[2]}'
-    publication_year = user_credentials[5]
+    book_title = f'Lost in {user_credentials.place}'
+    publication_year = user_credentials.year
 
     request_data = {
         'bookTitle': book_title,

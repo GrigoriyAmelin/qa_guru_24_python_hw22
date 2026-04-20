@@ -14,8 +14,8 @@ from tests.api.conftest import test_data
 def test_get_clubs_id_search_exact_club(user_credentials):
     club_id = test_data.club_id
     book_title = test_data.book_title
-    book_authors = f'{user_credentials[3]} {user_credentials[4]}'
-    publication_year = user_credentials[5]
+    book_authors = f'{user_credentials.person_first_name} {user_credentials.person_last_name}'
+    publication_year = user_credentials.year
 
     response = requests.get(f'https://book-club.qa.guru/api/v1/clubs/{club_id}/')
     response_body = response.json()

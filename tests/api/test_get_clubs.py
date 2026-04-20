@@ -15,9 +15,9 @@ from tests.api.conftest import test_data
 def test_get_clubs_search_exact_club(user_credentials):
     page: int = 1
     page_size: int = 10
-    book_title: str = f'Lost in {user_credentials[2]}'
-    book_authors = f'{user_credentials[3]} {user_credentials[4]}'
-    publication_year = user_credentials[5]
+    book_title: str = f'Lost in {user_credentials.place}'
+    book_authors = f'{user_credentials.person_first_name} {user_credentials.person_last_name}'
+    publication_year = user_credentials.year
 
     params = {'page': page, 'page_size': page_size, 'search': book_title}
     request_url = 'https://book-club.qa.guru/api/v1/clubs/'

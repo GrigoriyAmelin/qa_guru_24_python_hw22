@@ -13,7 +13,7 @@ from tests.api.conftest import test_data
 
 @pytest.mark.order(30)
 def test_delete_unexisting_club(user_credentials):
-    auth_request_data = {'username': user_credentials[0],'password': user_credentials[1]}
+    auth_request_data = {'username': user_credentials.user_name,'password': user_credentials.password}
     auth_request_url = 'https://book-club.qa.guru/api/v1/auth/token/'
 
     auth_response = requests.post(url=auth_request_url, json=auth_request_data)
@@ -58,7 +58,7 @@ def test_delete_club_with_missing_authorization(user_credentials):
 
 @pytest.mark.order(32)
 def test_delete_club_success(user_credentials):
-    auth_request_data = {'username': user_credentials[0],'password': user_credentials[1]}
+    auth_request_data = {'username': user_credentials.user_name,'password': user_credentials.password}
     auth_request_url = 'https://book-club.qa.guru/api/v1/auth/token/'
 
     auth_response = requests.post(url=auth_request_url, json=auth_request_data)
@@ -83,7 +83,7 @@ def test_delete_club_success(user_credentials):
 
 @pytest.mark.order(33)
 def test_delete_club_duplicated_request(user_credentials):
-    auth_request_data = {'username': user_credentials[0],'password': user_credentials[1]}
+    auth_request_data = {'username': user_credentials.user_name,'password': user_credentials.password}
     auth_request_url = 'https://book-club.qa.guru/api/v1/auth/token/'
 
     auth_response = requests.post(url=auth_request_url, json=auth_request_data)
