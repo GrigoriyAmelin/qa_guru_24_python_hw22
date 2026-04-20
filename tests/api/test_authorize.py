@@ -9,13 +9,14 @@ from schemas.post_auth_token_response_schemas import (
     auth_token_with_wrong_password_response,
     auth_token_with_wrong_header_response
 )
-from tests.api.conftest import SharedData
+
+from tests.api.conftest import test_data
 
 
 @pytest.mark.order(7)
 def test_auth_token_success(user_credentials):
-    user_name = user_credentials[0]
-    password = user_credentials[1]
+    user_name = user_credentials.user_name
+    password = user_credentials.password
 
     request_data = {'username': user_name, 'password': password}
     request_url = 'https://book-club.qa.guru/api/v1/auth/token/'
@@ -39,13 +40,13 @@ def test_auth_token_success(user_credentials):
     assert len(refresh_token.split('.')) == 3
     assert len(access_token.split('.')) == 3
 
-    SharedData.access_token_header = '.'.join(access_token.split('.')[:1])
-    print(f'Access token header and payload: {SharedData.access_token_header}')
+    test_data.access_token_header = '.'.join(access_token.split('.')[:1])
+    print(f'Access token header and payload: {test_data.access_token_header}')
 
 
 @pytest.mark.order(8)
 def test_auth_token_with_empty_password(user_credentials):
-    user_name = user_credentials[0]
+    user_name = user_credentials.user_name
     password = ''
 
     request_data = {'username': user_name, 'password': password}
@@ -65,7 +66,7 @@ def test_auth_token_with_empty_password(user_credentials):
 
 @pytest.mark.order(9)
 def test_auth_token_without_user_name(user_credentials):
-    password = user_credentials[1]
+    password = user_credentials.password
 
     request_data = {'password': password}
     request_url = 'https://book-club.qa.guru/api/v1/auth/token/'
@@ -84,8 +85,8 @@ def test_auth_token_without_user_name(user_credentials):
 
 @pytest.mark.order(10)
 def test_auth_token_with_wrong_password(user_credentials):
-    user_name = user_credentials[0]
-    password = user_credentials[1] + '1'
+    user_name = user_credentials.user_name
+    password = user_credentials.password + '1'
 
     request_data = {'username': user_name, 'password': password}
     request_url = 'https://book-club.qa.guru/api/v1/auth/token/'
@@ -104,8 +105,8 @@ def test_auth_token_with_wrong_password(user_credentials):
 
 @pytest.mark.order(11)
 def test_auth_token_with_wrong_header(user_credentials):
-    user_name = user_credentials[0]
-    password = user_credentials[1]
+    user_name = user_credentials.user_name
+    password = user_credentials.password
 
     request_header = {'content-type': 'image/png'}
     request_data = {'username': user_name, 'password': password}
